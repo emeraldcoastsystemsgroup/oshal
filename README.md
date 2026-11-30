@@ -1,5 +1,21 @@
 # oshal — open swarm oshal
 
+> **Looking for the current oswarm product?** Start with
+> [oswarm](https://github.com/emeraldcoastsystemsgroup/oswarm) for the product
+> description, supported installation paths and operating guides;
+> [application product pages](https://github.com/emeraldcoastsystemsgroup/oswarm/blob/main/docs/applications/catalog/README.md)
+> for what each application does; and
+> [release compatibility](https://github.com/emeraldcoastsystemsgroup/oswarm/blob/main/docs/releases-and-compatibility.md)
+> for server, catalog and Orbit version boundaries.
+>
+> This repository preserves the **legacy oshal source distribution**. The
+> architecture, source-building commands and installer instructions below
+> describe that distribution. The current native kernel is distributed as a
+> published binary image with its own terms; its source is private. Public
+> application packages are in [oshal-apps](https://github.com/emeraldcoastsystemsgroup/oshal-apps).
+> This notice leaves this repository's existing source, history and
+> [AGPL licence](LICENSE) unchanged.
+
 **A secure, self-hosted agent swarm — installed in one command, ready for a suite of intelligent apps.** Hosted/BYO inference, schema-bounded account operations, your own data, your own machines.
 
 [![Website](https://img.shields.io/badge/website-oshal.ai-7DD3FC.svg)](https://oshal.ai)
