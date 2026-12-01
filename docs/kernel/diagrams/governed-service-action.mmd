@@ -1,0 +1,23 @@
+sequenceDiagram
+  autonumber
+  participant P as Person or application UI
+  participant K as Native kernel
+  participant V as Credential vault
+  participant S as Selected external service
+  P->>K: Request a fresh confirmation for an operation
+  K-->>P: Single-use confirmation
+  P->>K: Submit named action, arguments and confirmation
+  K->>K: Check current authority, operation and account binding
+  alt Authority, confirmation or connection invalid
+    K-->>P: Refusal and do not call service
+  else Admitted
+    K->>V: Resolve the bound connection
+    V-->>K: Credential for kernel use
+    K->>S: Exact operation through fenced transport
+    alt Remote outcome received
+      S-->>K: Status and bounded result
+      K-->>P: Actual result
+    else Write times out
+      K-->>P: Outcome uncertain and reconcile remote record before retry
+    end
+  end

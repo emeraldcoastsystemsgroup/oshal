@@ -1,0 +1,20 @@
+flowchart TB
+  source["Merged authoritative application source"]
+  job["Hourly host publishing job<br/>Serialized; no Actions runner"]
+  cut["Export approved package content<br/>Independent catalog history"]
+  gates{"Export policy, asset review<br/>and secret checks pass?"}
+  hold["Stop and preserve last successful publication"]
+  fence{"Exact destination, expected visibility<br/>and Actions-disabled checks pass?"}
+  push["Append catalog snapshot<br/>Or retain unchanged snapshot"]
+  verify["Verify remote commit and catalog history"]
+  owner["Owner reviews private catalog<br/>Owner decides public visibility"]
+  config["Explicitly update expected visibility<br/>After owner publication"]
+  release["Separate release acceptance<br/>Then reviewed installer-pin promotion"]
+  source --> job --> cut --> gates
+  gates -->|no| hold
+  gates -->|yes| fence
+  fence -->|no| hold
+  fence -->|yes| push --> verify
+  verify -->|failure| hold
+  verify -->|verified| owner --> config
+  verify -->|release candidate| release

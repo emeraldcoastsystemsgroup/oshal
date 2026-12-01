@@ -1,0 +1,21 @@
+flowchart TB
+  catalog["Select a catalog revision"]
+  manifest["Read manifest and package requirements"]
+  preview["Preview dependencies and install impact"]
+  valid{"Declarations and dependencies valid?"}
+  refused["Report refusal<br/>Keep prior lifecycle state"]
+  install["Install or activate package"]
+  grant["Assign the person's declared roles"]
+  admission{"Current access and dependencies admitted?"}
+  execute["Dispatch to the application's runtime"]
+  update["Select a replacement or reload"]
+  replacement{"Replacement admissible?"}
+  retain["Report partial failure<br/>Preserve prior serving version"]
+  catalog --> manifest --> preview --> valid
+  valid -->|no| refused
+  valid -->|yes| install --> grant --> admission
+  admission -->|no| refused
+  admission -->|yes| execute
+  execute -->|update requested| update --> replacement
+  replacement -->|yes| install
+  replacement -->|no| retain

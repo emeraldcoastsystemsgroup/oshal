@@ -1,0 +1,18 @@
+flowchart TB
+  setup["Install Orbit on the intended computer"]
+  signin["Connect to the workspace<br/>Sign in as yourself"]
+  online{"Computer connected?"}
+  reconnect["Resolve connection or enrollment"]
+  permission{"Control enabled?"}
+  stop["Refuse further control"]
+  bridge{"Required bridge or add-on ready?"}
+  fix["Complete the named integration's setup"]
+  action["Execute the supported requested action"]
+  inspect["Inspect actual computer or browser result"]
+  setup --> signin --> online
+  online -->|no| reconnect --> online
+  online -->|yes| permission
+  permission -->|no| stop
+  permission -->|yes| bridge
+  bridge -->|no| fix --> bridge
+  bridge -->|yes| action --> inspect

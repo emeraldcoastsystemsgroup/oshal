@@ -1,5 +1,18 @@
 # OSHAL Docs
 
+## Current native kernel
+
+Start with the **[current kernel manual](kernel/README.md)** for the native
+product's architecture, execution, authority/data, package boundary and operations.
+The [visual process library](kernel/processes/README.md) and
+[diagram gallery](kernel/diagrams/README.md) explain the steps and outcomes.
+Current installation uses [oswarm](https://github.com/emeraldcoastsystemsgroup/oswarm).
+The native kernel source stays private; this public manual requires no checkout.
+
+The directory map and source-development material below retain their historical
+version context. Older design drafts and source-runtime topologies are not the
+current native deployment or proof of its installed behavior.
+
 The front door for `docs/`. The layout rule is simple:
 
 - **Top level** holds only the canonical guides and identity docs — the files everything else

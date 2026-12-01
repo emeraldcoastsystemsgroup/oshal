@@ -1,0 +1,21 @@
+flowchart LR
+  browser["Browser workspace"]
+  subgraph compose["Published Compose installation"]
+    subgraph container["Kernel container"]
+      kernel["Native daemon and web shell"]
+      sandbox["Application process sandboxes"]
+      kernel -->|admitted calls| sandbox
+    end
+    postgres[("PostgreSQL")]
+    state[("Kernel state volume")]
+    dbvolume[("Database volume")]
+    catalog["Reviewed catalog mount<br/>Read-only"]
+    kernel -->|scoped persistence| postgres
+    kernel -->|files and package state| state
+    sandbox -->|own writable data| state
+    postgres -->|durable rows| dbvolume
+    catalog -->|package declarations| kernel
+  end
+  browser -->|workspace requests| kernel
+  classDef external stroke-dasharray: 5 5
+  class browser external

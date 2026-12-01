@@ -1,5 +1,22 @@
 # Architecture Index
 
+## Current native architecture
+
+The **[native kernel manual](../kernel/README.md)** contains reviewed current
+[architecture and deployment](../kernel/native-kernel.md),
+[execution](../kernel/execution.md), [security/data](../kernel/security-and-data.md),
+[package contracts](../kernel/application-contract.md),
+[operations](../kernel/operating-model.md) and [graphics](../kernel/diagrams/README.md).
+Read its [process flows](../kernel/processes/README.md) for the path from a request
+to an actual result. The maintained kernel source is private; the manual is public.
+
+## Historical architecture collection
+
+The collection below documents older source-runtime designs and proposals in
+their original context. In particular, the numeric compiled-kernel/WASM track is
+a different subject from the current native workspace kernel. Follow the current
+manual above for native responsibilities and deployment.
+
 ## Purpose
 
 This folder collects architecture documents that explain OSHAL using the same control-plane and feature-flow framing used in the old any-bot runtime.

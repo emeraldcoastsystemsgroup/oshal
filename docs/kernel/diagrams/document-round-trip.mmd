@@ -1,0 +1,29 @@
+sequenceDiagram
+  autonumber
+  participant P as Person
+  participant E as Application editor
+  participant H as Document handoff
+  participant A as Concierge or Jarvis
+  participant T as Original-owner application tools
+  P->>E: Edit the visible document
+  P->>H: Ask for an assistant edit
+  H->>E: Prepare and save current draft
+  alt Save fails
+    E-->>H: Failure
+    H-->>P: Explain failure and stop handoff
+  else Save succeeds
+    E-->>H: Document identity, revision and selection
+    H->>A: Request with bounded document context
+    A->>T: Read and propose or perform admitted edit
+    opt Tool requires approval
+      T-->>P: Actual approval card
+      P->>T: Approve the exact operation
+    end
+    T-->>H: Successful saved result
+    H->>E: Refresh the same open document
+    alt A conflicting browser draft exists
+      E-->>P: Preserve draft and explain conflict
+    else No conflicting draft
+      E-->>P: Show saved editable result
+    end
+  end
