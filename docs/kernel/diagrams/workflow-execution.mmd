@@ -1,0 +1,25 @@
+flowchart TB
+  ticket["Create a ticket<br/>Owner and registered workflow"]
+  phase["Resolve the next workflow phase"]
+  admit{"Current authority and execution readiness?"}
+  refusal["Record the actual refusal or failure"]
+  approval{"Phase requires human approval?"}
+  wait["Pause awaiting approval"]
+  decision{"Valid approval received?"}
+  run["Dispatch to the eligible executor"]
+  result{"Phase outcome?"}
+  history["Record phase outcome and history<br/>Keep measured and reported costs distinct"]
+  more{"More work in the definition?"}
+  done["Show the terminal run result"]
+  ticket --> phase --> admit
+  admit -->|refused| refusal
+  admit -->|admitted| approval
+  approval -->|yes| wait --> decision
+  decision -->|pending| wait
+  decision -->|approved| run
+  approval -->|no| run
+  run --> result
+  result -->|failed| refusal
+  result -->|completed| history --> more
+  more -->|yes| phase
+  more -->|no| done

@@ -1,0 +1,25 @@
+flowchart LR
+  person["Person in a browser"]
+  subgraph installation["Your installation"]
+    kernel["Native kernel<br/>Identity, application admission and orchestration"]
+    packages["Application runtimes<br/>Tools, screens and specialists"]
+    database[("PostgreSQL<br/>Scoped records and workflow state")]
+    files[("Persistent files<br/>Uploads and application data")]
+    vault["Credential vault"]
+    egress["Governed outbound transport"]
+  end
+  provider["Configured AI provider"]
+  service["Connected external service"]
+  orbit["Orbit on a supported computer"]
+  person -->|signs in| kernel
+  kernel -->|admits calls| packages
+  kernel -->|reads and writes| database
+  packages -->|own data directory| files
+  kernel -->|resolves credentials| vault
+  kernel -->|model requests| provider
+  packages -->|declared requests| egress
+  vault -->|bound credential| egress
+  egress -->|permitted requests| service
+  kernel <-->|authorized commands| orbit
+  classDef external stroke-dasharray: 5 5
+  class person,provider,service,orbit external

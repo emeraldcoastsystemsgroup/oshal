@@ -1,0 +1,19 @@
+flowchart TB
+  start["Choose a supported installation"]
+  install["Run the published installer<br/>Pinned image and reviewed catalog"]
+  ready{"Server and database ready?"}
+  repair["Read status and logs<br/>Resolve the reported failure"]
+  login["Sign in with your account"]
+  inference["Connect an AI provider<br/>Choose the intended model"]
+  preview["Choose an application<br/>Review requirements and install preview"]
+  requirements{"Requirements satisfied?"}
+  resolve["Resolve missing dependencies<br/>Or choose a compatible revision"]
+  access["Install and assign application roles"]
+  connect["Complete application connections"]
+  manual["Try a small manual workflow"]
+  assistant["Ask its specialist or Jarvis<br/>Inspect the saved result"]
+  start --> install --> ready
+  ready -->|no| repair --> ready
+  ready -->|yes| login --> inference --> preview --> requirements
+  requirements -->|no| resolve --> preview
+  requirements -->|yes| access --> connect --> manual --> assistant

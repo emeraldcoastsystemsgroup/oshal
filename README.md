@@ -16,6 +16,28 @@
 > This notice leaves this repository's existing source, history and
 > [AGPL licence](LICENSE) unchanged.
 
+## Current native kernel manual
+
+The **[kernel documentation](docs/kernel/README.md)** explains the current product
+without requiring its private source: [architecture](docs/kernel/native-kernel.md),
+[execution](docs/kernel/execution.md), [security and data](docs/kernel/security-and-data.md),
+[application contracts](docs/kernel/application-contract.md) and
+[operations](docs/kernel/operating-model.md). Follow the
+[visual process library](docs/kernel/processes/README.md) or explore
+[the diagram gallery](docs/kernel/diagrams/README.md).
+
+![Product concept map: applications hold work, Jarvis and specialists assist, and Orbit connects supported permitted computers over the native kernel.](docs/kernel/assets/workspace-at-a-glance.svg)
+
+Current installation and binary terms live in
+[oswarm](https://github.com/emeraldcoastsystemsgroup/oswarm). This manual is public
+documentation; the maintained native kernel implementation stays private.
+
+## Historical source distribution
+
+The material below belongs to this repository's older source distribution.
+Use the current native manual above for today's product responsibilities and
+published release guidance for installed behavior.
+
 **A secure, self-hosted agent swarm — installed in one command, ready for a suite of intelligent apps.** Hosted/BYO inference, schema-bounded account operations, your own data, your own machines.
 
 [![Website](https://img.shields.io/badge/website-oshal.ai-7DD3FC.svg)](https://oshal.ai)
