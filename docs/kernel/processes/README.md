@@ -14,7 +14,7 @@ release scope and related documentation. No source checkout is needed.
 | How connected-account changes happen | [Governed service action](governed-service-action.md) | Exact operation, confirmation, account binding and uncertain outcomes. |
 | How a computer can take an action | [Orbit control](orbit-control.md) | Connection, permission, bridge readiness and actual effect. |
 | How background work runs | [Workflow execution](workflow-execution.md) | Phases, approval, readiness, history and terminal outcome. |
-| How applications are published | [Catalog publication](catalog-publication.md) | Clean exports, privacy gates, private staging and separate promotion. |
+| How applications are published | [Catalog publication](catalog-publication.md) | Clean exports, privacy gates, public catalog and separate installer promotion. |
 
 The [diagram gallery](https://github.com/emeraldcoastsystemsgroup/oswarm/blob/main/diagrams/README.md) includes deployment views, diffable
 sources and interactive viewers. SVG images display directly in GitHub. Expandable

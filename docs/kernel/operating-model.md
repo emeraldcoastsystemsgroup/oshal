@@ -67,9 +67,8 @@ the intent is an ordinary restart or update.
 
 The host publishing job exports reviewed application content from merged source
 into an independent catalog history after its privacy and destination gates pass.
-It uses no billed Actions runner. It keeps the native catalog private until the
-owner changes visibility; expected job visibility then needs an explicit matching
-configuration. See [the publication process](processes/catalog-publication.md).
+The owner made the [native catalog](https://github.com/emeraldcoastsystemsgroup/oswarm-apps) public, and the host job checks for that
+visibility before each push. See [the publication process](processes/catalog-publication.md).
 
 Publishing a catalog snapshot does not update an existing installation. Installer
 promotion requires a named combination and relevant release acceptance, followed

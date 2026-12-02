@@ -23,7 +23,9 @@ Any failed policy, secret, destination or visibility check stops publication and
 
 ## Scope and related reading
 
-The native catalog remains a private staging destination until its owner publishes it. No GitHub Actions runner is required. The historical public catalog and its immutable installer references remain available under their existing history and licences.
+The [native application catalog](https://github.com/emeraldcoastsystemsgroup/oswarm-apps) is public. The hourly host job now verifies public
+visibility before each push. Installers can continue to select their reviewed
+commits from the historical catalog.
 
 - [Git and catalog strategy](https://github.com/emeraldcoastsystemsgroup/oswarm/blob/main/docs/git-and-catalog-strategy.md)
 - [Repository and release roles](https://github.com/emeraldcoastsystemsgroup/oswarm/blob/main/docs/releases-and-compatibility.md)
